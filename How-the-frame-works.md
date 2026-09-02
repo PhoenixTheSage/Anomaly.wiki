@@ -15,7 +15,7 @@ Keen already compiles hundreds of HLSL permutations. Anomaly hooks that compile 
 
 ## One frame, in order
 
-Velocity and linear depth freeze at `MyRenderScheduler.Done` — before atmosphere, clouds, and OIT. SE-DLSS evaluates LDR after tonemap and owns Halton jitter. Atmosphere inject does not invent motion vectors.
+Velocity freezes at `MyRenderScheduler.Done` — before atmosphere, clouds, and OIT. Linear depth / Hi-Z / history color are produced only when a pack is live or the matching Debug buffer is on. SE-DLSS evaluates LDR after tonemap and owns Halton jitter. Atmosphere inject does not invent motion vectors.
 
 → [[Frame-graph|Full frame graph]]
 

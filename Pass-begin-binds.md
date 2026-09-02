@@ -4,8 +4,8 @@ Compile intercept is not enough. Extra SRVs and CBs must be bound when Keen draw
 
 | Where | Slot | What |
 |-------|------|------|
-| Geometry GBuffer | b6 | Anomaly velocity CB (unjittered VP, prev count, …) |
-| Geometry GBuffer | t15 / t16 | Previous worlds / previous bones |
+| Geometry GBuffer | b6 | Anomaly velocity CB — **VS only**. Pass begin writes a default; old-pipeline cube/deformed draws bind Keen `GetObjectCB` after `BindShaderBundle` with CPU `currToPrev` from last Main-view object-CB rows (`HasPrevWorld`) |
+| Geometry GBuffer | t15 / t16 | Previous worlds / previous bones — **VS only**. t15 is instance-buffer order; each Stage 2 group rebinds VS b6 `InstanceBase` to `OffsetInInstanceBuffer` so `t15[SV_InstanceID + InstanceBase]` matches Keen's VB fetch |
 | Lighting / post | t5 | Catalog velocity (`AnomalyVelocityBuffer`) |
 | Lighting | t6–t9 | Extra GBuffer color attachments, then `RequestSrv` leftovers |
 | Atmosphere | t5 | Keen `DensityLut` — never steal this slot |
