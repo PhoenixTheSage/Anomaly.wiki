@@ -10,6 +10,8 @@ Resolve `ClientPlugin.Buffers.BufferCatalog` by type name. `Active(name)` never 
 | `historyColor` | After DrawGameScene postfix | RGBA16F HDR LBuffer copy; unpublished until one copy |
 | `reactiveMask` | When an owned pass sets `TemporalPolicy.Reactive` | R8, full res; white = do not trust history |
 | `objectId` (or any attachment name) | If a pack requested it | Pack format; also `GBufferAttachments.TryGet` |
+| `fullscreenIsolated` | After a `Fullscreen/` program runs | Last isolated RT; reserved |
+| `pass.<id>` | Same draw | That program’s isolated output |
 
 ```csharp
 foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())

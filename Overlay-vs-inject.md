@@ -2,14 +2,13 @@
 
 Default to inject. Overlay is exclusive per file. Two packs claiming the same Keen path fail closed — Keen/Anomaly default is kept, both ids are logged.
 
-| | Inject | Overlay |
-|--|--------|---------|
-| Intent | Add helpers / sample extras | Replace a program |
-| Folder | `Inject/<Stage>.hlsli` | `Overlay/<Stage>/<file>` |
-| Lands in | `Anomaly/Extras/<Stage>.hlsli` | That Keen (or Anomaly) compile key |
-| Conflict | Concatenated (additive) | One owner; fail closed |
-| Depth | Rejected | Allowed only if you stay 0-target |
-| Velocity | Stays unless you overlay write stages | `exclusive: ["GBuffer"]` opts out of Anomaly writes |
+| | Inject | Overlay | Fullscreen |
+|--|--------|---------|------------|
+| Intent | Add helpers / sample extras | Replace a program | Anomaly-drawn composite |
+| Folder | `Inject/<Stage>.hlsli` | `Overlay/<Stage>/<file>` | `Fullscreen/<Slot>/<file>.hlsl` |
+| Lands in | `Anomaly/Extras/<Stage>.hlsli` | That Keen (or Anomaly) compile key | `FullscreenPassRegistry` |
+| Conflict | Concatenated (additive) | One owner; fail closed | IsolatedAdd stacks; Replace fail closed |
+| Who draws | Keen | Keen | Anomaly `Draw(3)` |
 
 ## Inject mapping
 
@@ -31,5 +30,7 @@ Put a unique basename or path suffix under the stage folder. `Overlay/GBuffer/Pi
 | `Transparent/Atmosphere/AtmosphereCommon.hlsli` | `["Atmosphere"]` — wrap includes Keen via `Keen/` prefix |
 
 `Lighting` is inject-only as a folder name. To replace the wrap, use the Keen-relative overlay path. The Atmosphere wrap is Anomaly-owned; `Inject/Atmosphere.hlsli` is the additive path. Do not steal t5 — that is Keen `DensityLut`.
+
+Fullscreen is the runtime analog: IsolatedAdd is inject, Replace is exclusive overlay. See [[Fullscreen-programs|Fullscreen programs]].
 
 → [[HLSL-cookbook|Copy-paste HLSL]]

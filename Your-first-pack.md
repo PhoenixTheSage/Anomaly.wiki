@@ -34,13 +34,15 @@ If Anomaly is missing, `GetType` is null and the pack is inert. Do not set `Refe
 ## 3. Pack folder
 
 ```
-anomaly.json          required: id, name; optional priority, exclusive, defines, attachments
+anomaly.json          required: id, name; optional priority, exclusive, defines, attachments, passes
 Overlay/              replace Keen or Anomaly sources
   GBuffer/PixelStage.hlsli
 Inject/               additive includes Anomaly concatenates
   GBuffer.hlsli
   Lighting.hlsli
   Atmosphere.hlsli
+Fullscreen/           Anomaly-drawn programs (not Keen overlays)
+  AfterAtmosphere/Curtain.hlsl
 ```
 
 ## 4. anomaly.json
@@ -58,6 +60,6 @@ Inject/               additive includes Anomaly concatenates
 
 ## 5. Prove it
 
-Load a world. Anomaly → Show Status: shader packs listed, Depth still compiles, `stages=` names any live overlays. A pack that breaks a sentinel is rolled back and named in the log as `pack=id`.
+Load a world. Anomaly → Show Status: shader packs listed, Depth still compiles, `stages=` names any live overlays, `Fullscreen:` lists data-driven programs. A pack that breaks a sentinel is rolled back and named in the log as `pack=id`.
 
-→ [[Overlay-vs-inject|Choose inject or overlay]] · [[Troubleshooting|If Status looks wrong]]
+→ [[Overlay-vs-inject|Choose inject or overlay]] · [[Fullscreen-programs|Fullscreen programs]] · [[Troubleshooting|If Status looks wrong]]

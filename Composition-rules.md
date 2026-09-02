@@ -6,8 +6,8 @@ Iris packs are exclusive. Pulsar loads many plugins. These rules are the law so 
 |---|------|
 | 1 | Anomaly owns extra GBuffer attachments. Request a slot. |
 | 2 | Defines are merged by Anomaly, not by each pack’s Harmony prefix. |
-| 3 | Replace is exclusive per key. Inject is additive behind Anomaly includes. |
-| 4 | Consumers bind registry textures or register `OwnedPassRegistry` draws. They do not patch `DrawGameScene`, atmosphere, or tonemap. |
+| 3 | Replace is exclusive per key. Inject is additive behind Anomaly includes. Fullscreen IsolatedAdd stacks; fullscreen Replace is exclusive per slot. |
+| 4 | Consumers bind registry textures, ship `Fullscreen/` programs, or register `OwnedPassRegistry` draws. They do not patch `DrawGameScene`, atmosphere, or tonemap, and they do not call `Draw`. |
 | 5 | `ClearState`, DRS, and device reset stay Anomaly’s problem. Extra RTs follow `ResolutionI`. Packs use `RegisterLifetime`. |
 | 6 | `exclusive` GBuffer opts out of Anomaly-owned write stages. Atmosphere wrap needs exclusive Atmosphere. |
 | 7 | Depth stays 3-attachment-free. Compile failure rolls back that pack. |
@@ -26,6 +26,8 @@ Iris packs are exclusive. Pulsar loads many plugins. These rules are the law so 
 | Leave RT/SRV bound | Rich HUD breaks. |
 | Bind Anomaly extras at atmosphere t5 | Keen `DensityLut` lives there. Velocity is t6. |
 | Patch the projection for jitter | SE-DLSS owns Halton. Read `FrameTemporal`. |
+| Pack `MyPixelShaders.Create` / pack fullscreen RTs | Anomaly owns `FullscreenPassRegistry` and the scratch pair. |
+| Last-writer-wins Replace on a slot | Same as silent Overlay overwrite. |
 
 > **Warning — Exclusive overlay vs velocity.** Velocity inject still applies to a replaced Standard pixel only if that pixel still includes `Passes/PixelStage.hlsli`. A full-file replace that omits the include opts out of extras.
 

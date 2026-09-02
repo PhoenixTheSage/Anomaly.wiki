@@ -11,7 +11,7 @@ Keen already compiles hundreds of HLSL permutations. Anomaly hooks that compile 
 | 0 Compile intercept | Nothing. Anomaly adds include dirs, defines, overlay resolve, cache identity. | Keen |
 | 1 Additive inject | Snippets under `Inject/<Stage>.hlsli` | Keen, with extra MRT/SRV Anomaly binds |
 | 2 Named overlay | A replacement file under `Overlay/<Stage>/` | Keen, using Anomaly-compiled bytecode |
-| 3 Owned pass | Usually nothing — consume the catalog | Anomaly fullscreen, then you bind |
+| 3 Owned pass | `Fullscreen/<Slot>/*.hlsl` or a C# `Register` | Anomaly fullscreen (data-driven first), then you bind |
 
 ## One frame, in order
 

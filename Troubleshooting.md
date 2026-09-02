@@ -14,9 +14,13 @@ In-game: Anomaly settings → Show Status. Also `SpaceEngineers.log` and Anomaly
 | Atmosphere extras sample black | Bound at t5 or after `RenderEnd` | Use t6. Anomaly rebinds per planet. |
 | Overlay ignored | Unknown file under a stage name | Match a mapped basename or use Keen-relative escape hatch. |
 | Two packs, neither applies | Same overlay key | Fail closed. Split files or pick one owner. |
+| Fullscreen: none | No `Fullscreen/<Slot>/*.hlsl` or unknown slot | One level: `Fullscreen/AfterAtmosphere/Name.hlsl`. Check Status `Fullscreen:`. |
+| Two Replace, nothing draws | Two Replace on one slot | Fail closed. One Replace owner, or IsolatedAdd. |
+| Isolated curtain ghosts with DLSS | InColor after Done, no MVs | `temporal` Reactive / ContributeVelocity. Overlay Atmosphere cannot fix it. |
+| Fullscreen PS cannot include pack helpers | File not on the include path | Put shared `.hlsli` in `Inject/`. |
 
 ## Status fields that matter
 
-Compile intercept live + include path. Shader packs / rolled-back. GBuffer attachments. Pass binds. Owned passes. Frame temporal (jitter / history). Camera velocity live. Owned buffers sizes. Velocity buffer WxH, convention, history valid. Catalog debug mode.
+Compile intercept live + include path. Shader packs / rolled-back. GBuffer attachments. Pass binds. Owned passes. Fullscreen programs. Frame temporal (jitter / history). Camera velocity live. Owned buffers sizes. Velocity buffer WxH, convention, history valid. Catalog debug mode.
 
 → [[Your-first-pack|Back to pack setup]]

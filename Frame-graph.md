@@ -7,9 +7,9 @@ Keen’s order, not a pack’s. The important freeze: velocity, linear depth, an
 | GBuffer + velocity MRT | Keen + inject | Object MVs on geometry pixels |
 | Lighting | Keen + Light wrap | Velocity at t5, extras CB b6 |
 | Scheduler.Done | Anomaly | Publish `velocity`, `linearDepth`, `hiZ` — frozen |
-| AfterLighting | `OwnedPassRegistry` | HDR LBuffer; atmosphere not yet |
+| AfterLighting | `OwnedPassRegistry` + `FullscreenPassRegistry` | HDR LBuffer; atmosphere not yet. `Fullscreen/` first, then C# |
 | Atmosphere | Keen + Common wrap | DensityLut t5; Anomaly velocity t6, extras t7+, CB b6 |
-| AfterAtmosphere | `OwnedPassRegistry` | After unbind. Aurora-class draws use their own slots |
+| AfterAtmosphere | Same registries | After unbind. Aurora-class: `Fullscreen/` or C# |
 | Clouds / OIT / top billboards | Keen | Transparent emission. No new MVs unless contributed |
 | AfterTransparent | `OwnedPassRegistry` | OIT done |
 | BeforeTonemap | `OwnedPassRegistry` | HDR, internal / DRS res |

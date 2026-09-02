@@ -1,6 +1,6 @@
 # HLSL cookbook
 
-Packs should almost never compile Keen permutations themselves. Inject into extras, or overlay a named stage.
+Packs should almost never compile Keen permutations themselves. Inject into extras, overlay a named stage, or ship a `Fullscreen/<Slot>` pixel shader.
 
 ## GBuffer pixel helper (inject)
 
@@ -46,6 +46,23 @@ uint id = AnomalyAttach_objectid[uint2(svPos.xy)].r;
 
 `anomaly.json` `defines` merge onto GBuffer and lighting (never Depth). Same define from two packs is fine. Reserved — packs cannot set these: `ANOMALY`, `ANOMALY_VELOCITY`, `RENDERING_PASS`, `DEPTH_ONLY`, `CUSTOM_DEPTH`, `ANOMALY_ATTACH_*`.
 
+## AfterAtmosphere curtain (fullscreen)
+
+`Fullscreen/AfterAtmosphere/Curtain.hlsl` — Anomaly compiles and draws this. Do not create an RT.
+
+```hlsl
+#include <AnomalyFullscreen.hlsli>
+
+float4 __pixel_shader(float4 pos : SV_Position, float2 uv : TEXCOORD0) : SV_Target
+{
+    float2 mv = AnomalyVelocityBuffer[uint2(pos.xy)].xy;
+    float intensity = AnomalyPassUniform0.x;
+    return float4(0.02, 0.05, 0.12, 1) * intensity;
+}
+```
+
+Folder default is IsolatedAdd into `LBuffer`. Set `temporal: ["InColor","Reactive"]` (and contribute MVs from C# if the curtain animates) or DLSS will ghost. AfterAtmosphere cannot sample Keen `DensityLut` (already unbound).
+
 ## Overlay Post.Tonemap
 
 Drop `Overlay/Post.Tonemap/Main.hlsl`. Unique basename maps to Keen’s file. If compile fails, that pack rolls back; Keen tonemap returns.
@@ -54,4 +71,4 @@ Drop `Overlay/Post.Tonemap/Main.hlsl`. Unique basename maps to Keen’s file. If
 
 System includes use angle brackets so they search Anomaly’s include dir: `#include <Anomaly.hlsli>`. Quoted includes with a Keen base path do not fall through if missing.
 
-→ [[Overlay-vs-inject|Mapping rules]] · [[GBuffer-attachments|Request a target]]
+→ [[Overlay-vs-inject|Mapping rules]] · [[Fullscreen-programs|Fullscreen programs]] · [[GBuffer-attachments|Request a target]]

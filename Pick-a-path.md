@@ -8,7 +8,15 @@ Three jobs share one plugin. Start on the page that matches what you will ship t
 
 Ship a Pulsar plugin that depends on Anomaly. Prefer `Inject/` so velocity and other extras stay alive. Overlay a named stage only when you must replace a whole program. Never fork `Materials/Standard/Pixel.hlsl` for a small extra.
 
-→ [[Your-first-pack|Scaffold a pack]] · [[Overlay-vs-inject|Inject vs overlay]] · [[Named-stages|Stage names]]
+→ [[Your-first-pack|Scaffold a pack]] · [[Overlay-vs-inject|Inject vs overlay]] · [[Named-stages|Stage names]] · [[Fullscreen-programs|Fullscreen programs]]
+
+## I want a fullscreen effect Keen does not draw
+
+*Aurora-class curtains, grades, veils*
+
+Drop `Fullscreen/<Slot>/*.hlsl`. Anomaly owns `Draw(3)`, the scratch pair, and the merge. Optional C# writes `SetUniforms` or `TemporalPolicy`. Do not create pack RTs.
+
+→ [[Fullscreen-programs|Fullscreen programs]] · [[Owned-passes|C# escape hatch]]
 
 ## I want a texture Keen does not publish
 

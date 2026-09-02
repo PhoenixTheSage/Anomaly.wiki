@@ -1,6 +1,6 @@
 # Owned passes
 
-Two layers: Anomaly-drawn fullscreen products, and a scheduler packs register into. Resolve `ClientPlugin.Shaders.OwnedPassRegistry`. Anomaly owns the Harmony. Packs do not patch atmosphere or tonemap.
+Two layers: Anomaly-drawn fullscreen products, and a scheduler packs register into. Resolve `ClientPlugin.Shaders.OwnedPassRegistry`. Anomaly owns the Harmony. Packs do not patch atmosphere or tonemap. Prefer [[Fullscreen-programs|Fullscreen programs]] (`Fullscreen/<Slot>/*.hlsl`) so the pack does not own a draw. Data-driven programs run first; C# `Register` is the escape hatch.
 
 ## Anomaly products
 
@@ -16,7 +16,7 @@ Two layers: Anomaly-drawn fullscreen products, and a scheduler packs register in
 | Slot | When | Use |
 |------|------|-----|
 | AfterLighting | Prefix `Transparent.Render` | HDR after lights, before atmosphere |
-| AfterAtmosphere | Postfix `Atmosphere.RenderGBuffer` (after unbind) | Additive curtains. Set your own t20–t25. |
+| AfterAtmosphere | Postfix `Atmosphere.RenderGBuffer` (after unbind) | Additive curtains. `Fullscreen/` uses the fixed bus; C# callbacks may set t20–t25. |
 | AfterTransparent | Postfix `Transparent.Render` | After OIT + top billboards |
 | BeforeTonemap | Prefix `ToneMapping.Run` (Last) | HDR grade, internal res |
 | AfterTonemap | Postfix `Run` (First) | Internal LDR, before SE-DLSS evaluate |
@@ -41,4 +41,4 @@ Register("my.aurora", "AfterAtmosphere", 0,
 
 > **Warning — Do not copy with `MyCopyToRT.Run`.** Other plugins may intercept that blit. History uses Anomaly’s `HistoryCopy.hlsl`. MSAA LBuffer is `ResolveSubresource`’d first.
 
-→ [[Frame-graph|Frame graph]] · [[Buffer-catalog|Catalog names]]
+→ [[Fullscreen-programs|Fullscreen programs]] · [[Frame-graph|Frame graph]] · [[Buffer-catalog|Catalog names]]

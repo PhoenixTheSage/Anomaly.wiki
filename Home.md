@@ -6,7 +6,7 @@ This wiki is the public copy of the in-editor shader developer canvas. When the 
 
 ## What Anomaly is
 
-Anomaly intercepts Space Engineers’ DX11 shader compiler and publishes shared GPU textures. Other plugins bind those textures. Shader packs add or replace HLSL through the same compile door. You never Harmony-patch `MyShader`, `DrawGameScene`, atmosphere, or tonemap from a pack — register an owned-pass draw instead.
+Anomaly intercepts Space Engineers’ DX11 shader compiler and publishes shared GPU textures. Other plugins bind those textures. Shader packs add or replace HLSL through the same compile door. You never Harmony-patch `MyShader`, `DrawGameScene`, atmosphere, or tonemap from a pack — ship `Fullscreen/<Slot>/*.hlsl` or register an owned-pass draw instead.
 
 | | |
 |--|--|
@@ -24,9 +24,9 @@ Anomaly writes velocity, linear depth, Hi-Z, previous-frame color, and a reactiv
 
 ### Shader override API
 
-A Pulsar plugin that depends on Anomaly drops `Overlay/` and `Inject/` files. Keen still owns the draw. Anomaly compiles the bytecode.
+A Pulsar plugin that depends on Anomaly drops `Overlay/`, `Inject/`, and `Fullscreen/` files. Overlay/Inject still draw through Keen. `Fullscreen/` is compiled and drawn by Anomaly.
 
-→ [[Your-first-pack|First pack]] · [[Overlay-vs-inject|Overlay vs inject]]
+→ [[Your-first-pack|First pack]] · [[Overlay-vs-inject|Overlay vs inject]] · [[Fullscreen-programs|Fullscreen programs]]
 
 ## What it is not
 
@@ -63,6 +63,7 @@ Windows Space Engineers with [Pulsar](https://github.com/SpaceGT/Pulsar). Enable
 - [[Buffer-catalog|Buffer catalog]]
 - [[Velocity-contract|Velocity contract]]
 - [[Owned-passes|Owned passes]]
+- [[Fullscreen-programs|Fullscreen programs]]
 - [[Frame-graph|Frame graph]]
 
 **Advanced**

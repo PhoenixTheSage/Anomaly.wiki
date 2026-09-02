@@ -11,6 +11,8 @@
 | Sentinel | Probe compile after packs apply; failure rolls that pack back. |
 | Catalog | Named `ISharedBuffer` lookup. No compile-time Anomaly reference. |
 | Owned pass | Anomaly HLSL + Anomaly draw, then publish — or a pack draw at an `OwnedPassSlot`. |
+| Fullscreen program | Pack PS under `Fullscreen/<Slot>/`. Anomaly compiles and draws (`FullscreenPassRegistry`). |
+| FullscreenCompose | IsolatedAdd, IsolatedMix, Chain, PublishOnly, Replace, DirectAdd. |
 | OwnedPassSlot | AfterLighting, AfterAtmosphere, AfterTransparent, BeforeTonemap, AfterTonemap, AfterUpscale. |
 | TemporalPolicy | `InColor` \| `ContributeVelocity` \| `Reactive`. |
 | FrameTemporal | SE-DLSS jitter read + unjittered VP republish. Do not patch Projection. |
