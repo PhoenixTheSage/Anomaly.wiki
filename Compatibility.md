@@ -2,6 +2,8 @@
 
 Anomaly is the shared renderer-extension layer. Renderer plugins integrate through its published buffers, shader packs, attachment allocator, bind registry, and owned-pass scheduler. They must not install a parallel shader compiler interception route or independently claim GBuffer `SV_Target3`.
 
+Linux runs these packs only when Anomaly's Vulkan guest bus is open. DX11 device work stays on Windows. DLSS, FRS, frame generation, and HDR swapchain evaluate stay Windows DX11; on Vulkan they leave bilinear compose and the renderer display image in place.
+
 ## Known status
 
 - **SE-DLSS:** integrated consumer of `IVelocityBuffer`. Call `ClaimUpscale` then `NotifyUpscaleComplete(rc, dest)`. When `HasDisplayTenant`, evaluate pre-tonemap `hdrColor`.
