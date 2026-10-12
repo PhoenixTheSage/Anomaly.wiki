@@ -8,6 +8,7 @@
 * [[Terminal-config|Terminal config]]
 * [[Overlay-vs-inject|Overlay vs inject]]
 * [[Fullscreen-programs|Fullscreen programs]]
+* [[Celestial-backgrounds|Celestial backgrounds]]
 * [[Named-stages|Named stages]]
 * [[HLSL-cookbook|HLSL cookbook]]
 
@@ -21,9 +22,12 @@
 * [[GBuffer-attachments|GBuffer attachments]]
 * [[Pass-begin-binds|Pass-begin binds]]
 * [[Composition-rules|Composition rules]]
+* [[Framework-gaps|Framework gaps]]
 
 **Reference**
 * [[Compatibility]]
 * [[Troubleshooting]]
 * [[Glossary]]
 * [[Source-map|Source map]]
+
+* [Shared volumetrics (in progress)](Shared-volumetrics)

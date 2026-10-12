@@ -8,6 +8,8 @@ This wiki is the public copy of the in-editor shader developer canvas. When the 
 
 Anomaly intercepts Space Engineers’ DX11 shader compiler and publishes shared GPU textures. Other plugins bind those textures. Shader packs add or replace HLSL through the same compile door. You never Harmony-patch `MyShader`, `DrawGameScene`, atmosphere, or tonemap from a pack — ship `Fullscreen/<Slot>/*.hlsl` or register an owned-pass draw instead.
 
+On Vulkan the same catalog names are renderer images. `velocity` keeps object motion from a depth-equal geometry pass and fills sky, skinned characters, voxels, foliage, and decals from depth. An extra GBuffer target is `GBuffer/<name>.hlsl`, not a fourth stock color attachment.
+
 | | |
 |--|--|
 | **1** compile hook | Anomaly owns `MyShaderCompiler` |
@@ -18,7 +20,7 @@ Anomaly intercepts Space Engineers’ DX11 shader compiler and publishes shared 
 
 ### Buffer API
 
-Anomaly writes velocity, linear depth, Hi-Z, previous-frame color, a reactive mask, `hdrColor` (LBuffer alias), and `upscaledColor` after the unique upscaler notifies. You resolve types by name at runtime. No compile-time reference to this repo.
+Anomaly writes velocity, linear depth, Hi-Z, previous-frame color, a reactive mask, `hdrColor` (LBuffer alias), `litMips` (request-driven scene mip chain), and `upscaledColor` after the unique upscaler notifies. You resolve types by name at runtime. No compile-time reference to this repo.
 
 → [[Buffer-catalog|Catalog]] · [[Velocity-contract|Velocity]]
 
@@ -30,7 +32,7 @@ A Pulsar plugin that depends on Anomaly drops `Overlay/`, `Inject/`, and `Fullsc
 
 ### Terminal config
 
-When Rich HUD Master is in the world, Pulsar options appear under **Anomaly Shaders → Anomaly**. Packs request their own page titles beside that folder. MyGui still works without Master.
+When Rich HUD Master is in the world, Pulsar options appear under **Anomaly Shaders → Anomaly**. Packs request their own page titles beside that folder. `HudOverlayRegistry` draws optional corner status (game / displayed FPS, pack lines) without a second Rich HUD client. MyGui still works without Master. Slider setters mark the pack config dirty; they do not write a `.cfg` on the HUD or Update thread. Host pages must not use Master `CustomValueGetter`. Overlay getters return a cached string only.
 
 → [[Terminal-config|Terminal config]]
 
@@ -48,7 +50,7 @@ When Rich HUD Master is in the world, Pulsar options appear under **Anomaly Shad
 
 Windows Space Engineers with [Pulsar](https://github.com/SpaceGT/Pulsar). Enable Anomaly Shader Framework (PluginHub or this repo’s local build). Any consumer or pack lists Anomaly as a dependency so Pulsar auto-enables it. Plugin id: `A9C29274-E447-49EE-881B-C980E6D190FD`. NVIDIA RTX is not required for Anomaly; SE-DLSS has its own GPU needs.
 
-> **Warning — Rich HUD / SmoothFrames.** Unbind extra RT/SRV before returning to Keen. SmoothFrames also patches the render thread — do not assume you own `DrawGameScene`.
+> **Warning — Rich HUD / SmoothFrames.** Unbind extra RT/SRV before returning to Keen. SmoothFrames also patches the render thread — do not assume you own `DrawGameScene`. After a TDR, search `SpaceEngineers.log` for `Anomaly RenderTrace dump at` (last-N GPU submits). Keen's `DEVICE_REMOVED` at Present is the wrapper, not the fault.
 
 ## Contents
 
@@ -78,6 +80,7 @@ Windows Space Engineers with [Pulsar](https://github.com/SpaceGT/Pulsar). Enable
 - [[GBuffer-attachments|GBuffer attachments]]
 - [[Pass-begin-binds|Pass-begin binds]]
 - [[Composition-rules|Composition rules]]
+- [[Framework-gaps|Framework gaps]]
 
 **Reference**
 
