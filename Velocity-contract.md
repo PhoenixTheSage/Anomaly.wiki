@@ -15,7 +15,7 @@ RG16F pixel delta at internal resolution. Y-down D3D (top of the RT is v = 0). D
 
 ## Vulkan
 
-The catalog name and units are the same. A depth-equal pass writes object motion for rigid, generic, cube, and deformed-cube draws. `CameraVelocity` keeps a non-zero vector and fills sky, skinned characters, voxels, foliage, and decals from depth. A changed draw list drops object history for one frame. Stock color targets stay three plus depth. DX11 still writes object motion through the GBuffer inject on `SV_Target3`.
+Show Status and Velocity Status use the same section labels as DX11. Compile, packs, fullscreen programs, owned buffers, and the frame come from the guest bus. Published velocity is the motion image: render size, history, and `Unjittered, PixelSpace, MatchesRenderResolution, CurrentToPrevious`. The catalog name and units are the same. A depth-equal pass writes object motion for rigid, generic, cube, and deformed-cube draws. `CameraVelocity` keeps a non-zero vector and fills sky, skinned characters, voxels, foliage, and decals from depth. A changed draw list drops object history for one frame. Stock color targets stay three plus depth. DX11 still writes object motion through the GBuffer inject on `SV_Target3`.
 
 ## Settings (in-game proof)
 
